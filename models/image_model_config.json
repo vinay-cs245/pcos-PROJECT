@@ -1,0 +1,13 @@
+{
+    "model": "EfficientNetB0",
+    "image_size": [
+        224,
+        224
+    ],
+    "class_mapping": {
+        "0": "infected",
+        "1": "noninfected"
+    },
+    "pcos_threshold": 0.17,
+    "pcos_probability": "1 - model_output"
+}

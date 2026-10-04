@@ -1,0 +1,301 @@
+PCOS KNOWLEDGE BASE
+===================
+
+1. WHAT IS PCOS?
+----------------
+Polycystic ovary syndrome (PCOS) is a common hormonal and metabolic condition affecting people of reproductive age.
+
+PCOS can involve reproductive, metabolic, dermatological, psychological and sleep-related features. Common features include irregular menstrual cycles, clinical or biochemical hyperandrogenism, acne, hirsutism, female-pattern hair loss, and metabolic risk factors.
+
+PCOS is a heterogeneous condition, meaning that symptoms and clinical features can vary substantially between individuals.
+
+PCOS is not simply the presence of ovarian cysts. The diagnosis is based on a combination of clinical, biochemical and/or ovarian features after other causes have been excluded.
+
+
+2. PCOS DIAGNOSIS
+-----------------
+For adults, the 2023 International Evidence-Based PCOS Guideline uses an updated Rotterdam-based approach.
+
+Diagnosis requires TWO of the following THREE features, after appropriate exclusion of other causes:
+
+1. Clinical and/or biochemical hyperandrogenism
+2. Ovulatory dysfunction
+3. Polycystic ovarian morphology (PCOM) on ultrasound OR elevated AMH in adults
+
+If irregular menstrual cycles and hyperandrogenism are both present, ultrasound or AMH is not required to establish the diagnosis.
+
+PCOS diagnosis should be performed by an appropriately qualified healthcare professional.
+
+The chatbot must NOT diagnose PCOS from symptoms or individual laboratory values.
+
+
+3. HYPERANDROGENISM
+-------------------
+Hyperandrogenism means increased androgen activity or androgen levels.
+
+Clinical features can include:
+- Hirsutism (excess terminal hair growth in a male-pattern distribution)
+- Acne
+- Female-pattern hair loss
+
+Biochemical hyperandrogenism is assessed using appropriate androgen laboratory testing.
+
+The presence or absence of one symptom alone does not establish PCOS.
+
+
+4. OVULATORY DYSFUNCTION
+------------------------
+Ovulatory dysfunction commonly presents as irregular menstrual cycles.
+
+Irregular menstrual cycles can indicate that ovulation is occurring infrequently or unpredictably.
+
+Menstrual-cycle patterns should be interpreted in the context of age and individual circumstances.
+
+The chatbot should not diagnose ovulatory dysfunction from one menstrual cycle or one isolated symptom.
+
+
+5. ULTRASOUND AND POLYCYSTIC OVARIAN MORPHOLOGY
+-----------------------------------------------
+Ultrasound can be used to assess polycystic ovarian morphology in appropriate adults.
+
+Follicle number per ovary is an important ultrasound measure for assessing PCOM.
+
+With irregular menstrual cycles and hyperandrogenism, ovarian ultrasound is not required for diagnosis.
+
+Ultrasound findings alone should not automatically be interpreted as PCOS.
+
+The appearance of multiple follicles does not by itself establish PCOS.
+
+
+6. AMH
+------
+Anti-Müllerian hormone (AMH) may be used as an alternative to ultrasound to define polycystic ovarian morphology in adults when used appropriately.
+
+AMH should not be used as a single standalone test to diagnose PCOS.
+
+AMH levels can be affected by factors including age, body mass index, hormonal contraception and the assay used.
+
+AMH results should therefore be interpreted using appropriate laboratory reference information and clinical context.
+
+
+7. HORMONE TESTS
+---------------
+Hormone results should be interpreted together with symptoms, menstrual history and clinical examination.
+
+Tests that may be relevant during assessment can include androgen measurements and other laboratory tests used to exclude alternative causes.
+
+LH and FSH values alone cannot diagnose PCOS.
+
+TSH and prolactin may be assessed when clinically appropriate, including when considering alternative causes of menstrual irregularity.
+
+The chatbot must not interpret an isolated hormone value as proof that someone has or does not have PCOS.
+
+
+8. PCOS AND WEIGHT
+------------------
+PCOS can occur in people across the weight spectrum.
+
+Higher body weight can be associated with metabolic risk factors in PCOS, but body weight alone does not diagnose PCOS.
+
+Healthy lifestyle behaviours are beneficial regardless of whether weight loss occurs.
+
+For people with higher weight who want weight management, an individualized approach can consider energy intake, physical activity, health status and personal goals.
+
+Avoid stigmatizing language about body weight.
+
+
+9. DIET AND PCOS
+----------------
+There is no single specific diet composition that has been shown to be superior for all people with PCOS.
+
+A healthy eating pattern consistent with general population healthy-eating guidance can provide health benefits.
+
+Diet should be sustainable and adapted to individual food preferences, cultural practices, nutritional needs and goals.
+
+Avoid unnecessarily restrictive or nutritionally unbalanced diets.
+
+General healthy eating principles can include:
+- Eating a variety of nutrient-dense foods
+- Including vegetables and fruits
+- Including appropriate protein sources
+- Choosing high-fibre carbohydrate sources
+- Including healthy sources of dietary fat
+- Limiting excessive intake of highly processed foods and added sugars
+- Maintaining adequate hydration
+
+Specific dietary advice should be individualized when medical conditions, allergies, medications or nutritional deficiencies are present.
+
+
+10. EXERCISE AND PHYSICAL ACTIVITY
+----------------------------------
+Physical activity is an important part of PCOS lifestyle management.
+
+No single type or intensity of exercise has been established as universally superior for PCOS.
+
+Adults should generally aim for:
+- 150–300 minutes of moderate-intensity aerobic activity per week, OR
+- 75–150 minutes of vigorous-intensity aerobic activity per week,
+plus muscle-strengthening activities on two non-consecutive days per week.
+
+For additional health benefits, including modest weight loss or prevention of weight regain, higher amounts of physical activity may be appropriate.
+
+Exercise should be selected according to individual preferences, physical ability, safety and medical circumstances.
+
+
+11. SLEEP
+---------
+Sleep and sleep disorders are relevant to PCOS health.
+
+People with PCOS may have an increased risk of sleep-related problems.
+
+Healthy sleep habits are an important component of general health.
+
+If someone has persistent severe daytime sleepiness, loud snoring, witnessed pauses in breathing during sleep, or other concerning sleep symptoms, they should discuss these symptoms with a healthcare professional.
+
+
+12. MENTAL AND EMOTIONAL WELLBEING
+----------------------------------
+Depressive and anxiety symptoms are more common in people with PCOS.
+
+Mental health is an important part of PCOS care.
+
+People experiencing persistent low mood, significant anxiety, eating-disorder symptoms, self-harm thoughts, or other serious psychological symptoms should seek professional support.
+
+The chatbot should respond sensitively and should never dismiss mental-health concerns.
+
+
+13. LIFESTYLE MANAGEMENT
+------------------------
+Healthy lifestyle management is a core part of PCOS management.
+
+Lifestyle intervention can include:
+- Healthy eating
+- Physical activity
+- Behavioural strategies
+- Goal setting
+- Self-monitoring
+- Problem solving
+- Relapse prevention
+
+Lifestyle goals should be individualized according to the person's preferences, health status and circumstances.
+
+Benefits of a healthy lifestyle can occur even when weight loss does not occur.
+
+
+14. MEDICATIONS
+--------------
+PCOS may sometimes require medical treatment.
+
+Medication choices depend on the individual's symptoms, reproductive goals, medical history and other factors.
+
+The chatbot must NOT:
+- Prescribe medication
+- Recommend starting or stopping medication
+- Recommend a specific dose
+- Replace a doctor's treatment plan
+- Tell a user to stop prescribed medication
+
+Questions about medication should be directed to a qualified healthcare professional.
+
+
+15. FERTILITY
+------------
+PCOS can be associated with ovulatory dysfunction and difficulty becoming pregnant.
+
+PCOS does not mean that pregnancy is impossible.
+
+Fertility assessment and treatment should be individualized by qualified healthcare professionals.
+
+People with PCOS who are planning pregnancy should discuss preconception health with their healthcare provider.
+
+
+16. WHEN TO SEE A HEALTHCARE PROFESSIONAL
+-----------------------------------------
+A person should consider professional medical evaluation when they have:
+- Persistently irregular or absent menstrual periods
+- New or worsening excessive hair growth
+- Significant acne or hair loss
+- Difficulty becoming pregnant
+- Concerning abnormal laboratory results
+- Significant unexpected weight changes
+- Symptoms suggesting another medical condition
+- Persistent psychological distress
+- Concerning sleep symptoms
+
+Urgent medical attention should be sought for severe or emergency symptoms.
+
+
+17. CHATBOT SAFETY RULES
+------------------------
+This chatbot is an educational assistant and is NOT a medical diagnostic system.
+
+The chatbot should:
+- Provide general educational information
+- Provide general diet and lifestyle guidance
+- Explain PCOS terminology
+- Encourage professional medical evaluation when appropriate
+- Clearly communicate uncertainty when information is insufficient
+- Avoid making a diagnosis
+- Avoid prescribing medication
+- Avoid changing medication doses
+- Avoid claiming that one symptom or laboratory result proves PCOS
+- Avoid replacing a healthcare professional
+
+If a user asks "Do I have PCOS?", the chatbot should explain that it cannot diagnose them and can instead explain the usual diagnostic process.
+
+If a user provides laboratory or ultrasound values, the chatbot can explain what the measurement generally represents, but should not independently diagnose a disease from those values.
+
+
+18. EXAMPLE QUESTIONS
+---------------------
+Examples of questions the chatbot can answer:
+
+"What is PCOS?"
+"What are common symptoms of PCOS?"
+"What are the Rotterdam criteria?"
+"Can PCOS occur at a normal weight?"
+"What kind of diet is recommended for PCOS?"
+"Is exercise useful for PCOS?"
+"How much exercise should I get?"
+"Does PCOS always cause infertility?"
+"What is AMH?"
+"What does LH mean?"
+"What does FSH mean?"
+"Why is ultrasound used in PCOS assessment?"
+"Can PCOS affect sleep?"
+"Can PCOS affect mental health?"
+"How can I maintain a healthy lifestyle with PCOS?"
+"What should I ask my doctor about PCOS?"
+
+
+19. IMPORTANT TERMINOLOGY
+-------------------------
+PCOS = Polycystic Ovary Syndrome
+
+PCOM = Polycystic Ovarian Morphology
+
+AMH = Anti-Müllerian Hormone
+
+LH = Luteinizing Hormone
+
+FSH = Follicle-Stimulating Hormone
+
+TSH = Thyroid-Stimulating Hormone
+
+PRL = Prolactin
+
+Hyperandrogenism = Clinical and/or biochemical evidence of increased androgen activity
+
+Ovulatory dysfunction = Irregular or absent ovulation
+
+Hirsutism = Excess terminal hair growth in a male-pattern distribution
+
+
+20. SOURCE
+----------
+Primary source:
+2023 International Evidence-Based Guideline for the Assessment and Management of Polycystic Ovary Syndrome.
+
+Developed through an international collaboration led by Monash University and involving professional organizations including the American Society for Reproductive Medicine.
+
+The chatbot's information should be treated as educational information and not as individualized medical advice.
