@@ -7,6 +7,7 @@ import streamlit as st
 import tensorflow as tf
 
 from PIL import Image
+from ui_theme import apply_theme
 
 
 # ============================================================
@@ -14,10 +15,12 @@ from PIL import Image
 # ============================================================
 
 st.set_page_config(
-    page_title="PCOS Prediction System",
+    page_title="PCOS Assessment",
     page_icon="🩺",
     layout="wide"
 )
+
+apply_theme()
 
 
 # ============================================================
@@ -66,6 +69,7 @@ image_config = load_image_config()
 
 
 # ============================================================
+
 # THRESHOLDS
 # ============================================================
 
@@ -73,6 +77,9 @@ clinical_threshold = 0.21
 full_threshold = 0.34
 
 image_threshold = image_config["pcos_threshold"]
+image_weight = 0.60
+structured_weight = 0.40
+combined_threshold = 0.50
 
 
 # ============================================================
@@ -120,17 +127,28 @@ def predict_ultrasound(image):
 # HEADER
 # ============================================================
 
-st.title("PCOS Prediction System")
-
-st.write(
-    "AI-assisted PCOS risk assessment using clinical, "
-    "hormonal, and ultrasound information."
+st.markdown(
+    """
+    <section class="pcos-hero">
+        <p class="hero-kicker">Personalized assessment</p>
+        <h1>PCOS risk assessment</h1>
+        <p class="hero-copy">
+            Share the clinical, hormonal, and ultrasound information you have.
+            The system will use the matching model pathway.
+        </p>
+    </section>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.warning(
-    "This application provides an AI-based prediction for "
-    "research and educational purposes and does not constitute "
-    "a medical diagnosis."
+st.markdown(
+    """
+    <div class="soft-note">
+        For research and educational use only. This assessment is not a
+        medical diagnosis and does not replace professional healthcare.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -140,7 +158,8 @@ st.warning(
 
 st.divider()
 
-st.header("Ultrasound Information")
+st.markdown('<p class="section-eyebrow">Step 1 · Available information</p>', unsafe_allow_html=True)
+st.header("Do you have ultrasound results?")
 
 ultrasound_available = st.radio(
     "Do you have ultrasound results?",
@@ -155,7 +174,8 @@ ultrasound_available = st.radio(
 
 st.divider()
 
-st.header("Clinical & Hormonal Information")
+st.markdown('<p class="section-eyebrow">Step 2 · Your details</p>', unsafe_allow_html=True)
+st.header("Clinical & hormonal information")
 
 col1, col2 = st.columns(2)
 
@@ -246,27 +266,39 @@ with col2:
 
 ultrasound_type = None
 ultrasound_image = None
+path_b_measurements_only = "Ultrasound measurements + your health details"
+image_only = "Ultrasound image only"
+path_a_with_image = "Ultrasound image + your health and hormone details"
+path_b_with_image = "Ultrasound image + measurements + your health details"
 
 
 if ultrasound_available == "Yes":
 
     st.divider()
 
-    st.header("Ultrasound")
+    st.markdown('<p class="section-eyebrow">Step 3 · Ultrasound</p>', unsafe_allow_html=True)
+    st.header("Add ultrasound information")
 
     ultrasound_type = st.radio(
         "What ultrasound information do you have?",
         [
-            "Ultrasound image only",
-            "Ultrasound image + measurements"
+            path_b_measurements_only,
+            image_only,
+            path_a_with_image,
+            path_b_with_image
         ],
-        horizontal=True
+        horizontal=False
+    )
+    st.caption(
+        "Your health and hormone details are collected above. "
+        "Choose the ultrasound information you want included."
     )
 
-    ultrasound_image = st.file_uploader(
-        "Upload ultrasound image",
-        type=["jpg", "jpeg", "png"]
-    )
+    if ultrasound_type in (image_only, path_a_with_image, path_b_with_image):
+        ultrasound_image = st.file_uploader(
+            "Upload ultrasound image",
+            type=["jpg", "jpeg", "png"]
+        )
 
 
 # ============================================================
@@ -275,10 +307,10 @@ if ultrasound_available == "Yes":
 
 if (
     ultrasound_available == "Yes"
-    and ultrasound_type == "Ultrasound image + measurements"
+    and ultrasound_type in (path_b_measurements_only, path_b_with_image)
 ):
 
-    st.subheader("Ultrasound Measurements")
+    st.subheader("Ultrasound measurements")
 
     us_col1, us_col2 = st.columns(2)
 
@@ -338,7 +370,10 @@ if predict_button:
     # VALIDATE ULTRASOUND IMAGE
     # ========================================================
 
-    if ultrasound_available == "Yes":
+    if (
+        ultrasound_available == "Yes"
+        and ultrasound_type in (image_only, path_a_with_image, path_b_with_image)
+    ):
 
         if ultrasound_image is None:
 
@@ -435,26 +470,8 @@ if predict_button:
 
         st.divider()
 
-        st.header("Prediction Result")
-
-
-        col1, col2 = st.columns(2)
-
-
-        with col1:
-
-            st.metric(
-                "PCOS Probability",
-                f"{probability * 100:.1f}%"
-            )
-
-
-        with col2:
-
-            st.metric(
-                "Decision Threshold",
-                f"{clinical_threshold:.2f}"
-            )
+        st.markdown('<p class="section-eyebrow">Assessment complete</p>', unsafe_allow_html=True)
+        st.header("Your result")
 
 
         if prediction == "PCOS":
@@ -470,20 +487,16 @@ if predict_button:
             )
 
 
-        st.info(
-            "Clinical + Hormone XGBoost model used."
-        )
-
-
     # ========================================================
     # PATH 2 — ULTRASOUND IMAGE ONLY
     # ========================================================
 
-    elif ultrasound_type == "Ultrasound image only":
+    elif ultrasound_type == image_only:
 
         st.divider()
 
-        st.header("Ultrasound Image Analysis")
+        st.markdown('<p class="section-eyebrow">Image assessment</p>', unsafe_allow_html=True)
+        st.header("Ultrasound image result")
 
 
         image = Image.open(
@@ -523,197 +536,100 @@ if predict_button:
                 f"{image_probability * 100:.1f}%"
             )
 
-            st.metric(
-                "Decision Threshold",
-                f"{image_threshold:.2f}"
-            )
-
 
             if image_prediction == "PCOS":
 
                 st.error(
-                    "Image Model Prediction: PCOS"
+                    "Prediction: PCOS"
                 )
 
             else:
 
                 st.success(
-                    "Image Model Prediction: Non-PCOS"
+                    "Prediction: Non-PCOS"
                 )
 
 
-        st.info(
-            "EfficientNetB0 ultrasound image model used."
-        )
-
-
     # ========================================================
-    # PATH 3 — ULTRASOUND IMAGE + MEASUREMENTS
+    # PATH B, WITH OR WITHOUT AN IMAGE
     # ========================================================
 
     else:
 
-        # ----------------------------------------------------
-        # ADD ULTRASOUND VALUES
-        # ----------------------------------------------------
+        has_measurements = ultrasound_type in (
+            path_b_measurements_only,
+            path_b_with_image
+        )
+        has_image = ultrasound_type in (path_a_with_image, path_b_with_image)
 
-        input_data.update({
+        if has_measurements:
+            input_data.update({
 
-            "Follicle No. (L)": follicle_left,
+                "Follicle No. (L)": follicle_left,
 
-            "Follicle No. (R)": follicle_right,
+                "Follicle No. (R)": follicle_right,
 
-            "Avg. F size (L) (mm)": follicle_size_left,
+                "Avg. F size (L) (mm)": follicle_size_left,
 
-            "Avg. F size (R) (mm)": follicle_size_right,
+                "Avg. F size (R) (mm)": follicle_size_right,
 
-            "Endometrium (mm)": endometrium
-        })
+                "Endometrium (mm)": endometrium
+            })
 
 
-        full_input = pd.DataFrame(
+        structured_input = pd.DataFrame(
             [input_data]
         )
-
-
-        # ----------------------------------------------------
-        # XGBOOST PREDICTION
-        # ----------------------------------------------------
-
+        structured_model = full_model if has_measurements else clinical_model
+        structured_threshold = full_threshold if has_measurements else clinical_threshold
         structured_probability = (
-            full_model.predict_proba(
-                full_input
+            structured_model.predict_proba(
+                structured_input
             )[0, 1]
         )
 
+        if has_image:
+            image = Image.open(ultrasound_image)
+            image_probability = predict_ultrasound(image)
+            combined_probability = (
+                image_weight * image_probability
+                + structured_weight * structured_probability
+            )
+            prediction = (
+                "PCOS"
+                if combined_probability >= combined_threshold
+                else "Non-PCOS"
+            )
+            probability_to_display = combined_probability
+        else:
+            prediction = (
+                "PCOS"
+                if structured_probability >= structured_threshold
+                else "Non-PCOS"
+            )
+            probability_to_display = structured_probability
 
-        structured_prediction = (
-            "PCOS"
-            if structured_probability >= full_threshold
-            else "Non-PCOS"
-        )
-
-
-        # ----------------------------------------------------
-        # EFFICIENTNET PREDICTION
-        # ----------------------------------------------------
-
-        image = Image.open(
-            ultrasound_image
-        )
-
-
-        image_probability = predict_ultrasound(
-            image
-        )
-
-
-        image_prediction = (
-            "PCOS"
-            if image_probability >= image_threshold
-            else "Non-PCOS"
-        )
-
-
-        # ----------------------------------------------------
-        # DISPLAY RESULTS
-        # ----------------------------------------------------
 
         st.divider()
+        st.markdown('<p class="section-eyebrow">Assessment complete</p>', unsafe_allow_html=True)
+        st.header("Your result")
 
-        st.header("Prediction Results")
-
-
-        result_col1, result_col2 = st.columns(2)
-
-
-        # ----------------------------------------------------
-        # STRUCTURED MODEL RESULT
-        # ----------------------------------------------------
-
-        with result_col1:
-
-            st.subheader(
-                "Structured Model"
-            )
-
-
-            st.metric(
-                "PCOS Probability",
-                f"{structured_probability * 100:.1f}%"
-            )
-
-
-            st.caption(
-                f"Threshold: {full_threshold:.2f}"
-            )
-
-
-            if structured_prediction == "PCOS":
-
-                st.error(
-                    "Structured Model: PCOS"
-                )
-
-            else:
-
-                st.success(
-                    "Structured Model: Non-PCOS"
-                )
-
-
-        # ----------------------------------------------------
-        # IMAGE MODEL RESULT
-        # ----------------------------------------------------
-
-        with result_col2:
-
-            st.subheader(
-                "Ultrasound Image Model"
-            )
-
-
-            st.metric(
-                "PCOS Probability",
-                f"{image_probability * 100:.1f}%"
-            )
-
-
-            st.caption(
-                f"Threshold: {image_threshold:.2f}"
-            )
-
-
-            if image_prediction == "PCOS":
-
-                st.error(
-                    "Image Model: PCOS"
-                )
-
-            else:
-
-                st.success(
-                    "Image Model: Non-PCOS"
-                )
-
-
-        # ----------------------------------------------------
-        # DISPLAY IMAGE
-        # ----------------------------------------------------
-
-        st.image(
-            image,
-            caption="Analyzed Ultrasound Image",
-            width=500
+        st.metric(
+            "PCOS Probability",
+            f"{probability_to_display * 100:.1f}%"
         )
 
+        if prediction == "PCOS":
+            st.error("Prediction: PCOS")
+        else:
+            st.success("Prediction: Non-PCOS")
 
-        st.info(
-            "The structured and image models provide "
-            "independent assessments. They are not averaged "
-            "into a single score."
-        )
-
+        if has_image:
+            st.image(
+                image,
+                caption="Analyzed Ultrasound Image",
+                width=500
+            )
 
 # ============================================================
 # FOOTER

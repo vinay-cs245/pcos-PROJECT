@@ -1,5 +1,6 @@
 import streamlit as st
 from chatbot_backend import ask_chatbot
+from ui_theme import apply_theme
 
 
 # --------------------------------------------------
@@ -7,26 +8,36 @@ from chatbot_backend import ask_chatbot
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="PCOS Chatbot",
+    page_title="PCOS Wellness Chat",
     page_icon="💬",
-    layout="centered"
+    layout="wide"
 )
 
+apply_theme()
 
-# --------------------------------------------------
-# Title
-# --------------------------------------------------
-
-st.title("💬 PCOS Health & Lifestyle Chatbot")
-
-st.write(
-    "Ask questions about PCOS, diet, exercise, sleep, "
-    "and healthy lifestyle practices."
+st.markdown(
+    """
+    <section class="pcos-hero">
+        <p class="hero-kicker">PCOS wellness companion</p>
+        <h1>Questions are a good place to start.</h1>
+        <p class="hero-copy">
+            Ask about PCOS, lifestyle, movement, nutrition, and sleep.
+            Responses are general educational information.
+        </p>
+    </section>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.info(
-    "This chatbot provides general educational information "
-    "and is not a substitute for professional medical advice."
+st.markdown(
+    """
+    <div class="soft-note">
+        This chat is not a substitute for professional medical advice.
+        For personal symptoms or treatment decisions, consult a qualified
+        healthcare professional.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -54,7 +65,7 @@ for message in st.session_state.messages:
 # --------------------------------------------------
 
 user_question = st.chat_input(
-    "Ask a question about PCOS..."
+    "Ask a question about PCOS, nutrition, movement, or sleep..."
 )
 
 

@@ -1,165 +1,130 @@
 import streamlit as st
 
+from ui_theme import apply_theme
+
+
 st.set_page_config(
-    page_title="PCOS Prediction System",
+    page_title="PCOS Care | Prediction System",
     page_icon="🩺",
     layout="wide"
 )
 
-# ------------------------------------------------------------
-# HERO
-# ------------------------------------------------------------
+apply_theme()
 
-st.title("🩺 PCOS Prediction System")
-
-st.subheader(
-    "AI-assisted assessment using clinical, hormonal, "
-    "and ultrasound information"
+st.markdown(
+    """
+    <section class="pcos-hero">
+        <p class="hero-kicker">PCOS Prediction Syste</p>
+        <h1>A clearer way to explore PCOS risk.</h1>
+        <p class="hero-copy">
+            An educational decision-support experience using clinical,
+            hormonal, and ultrasound information. Choose the assessment
+            path that matches the information you have.
+        </p>
+    </section>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.write(
-    "This project explores the use of machine learning "
-    "to assist in the assessment of Polycystic Ovary Syndrome (PCOS) "
-    "using patient-provided clinical, hormonal, and ultrasound data."
-)
-
-st.divider()
-
-
-# ------------------------------------------------------------
-# ABOUT THE PROJECT
-# ------------------------------------------------------------
-
-st.header("About the Project")
-
-st.write(
-    "Polycystic Ovary Syndrome (PCOS) is a common hormonal condition "
-    "that can present with a combination of menstrual, hormonal, "
-    "and clinical features. This project investigates how machine "
-    "learning can use these features to identify patterns associated "
-    "with PCOS."
-)
-
-st.write(
-    "The system provides different assessment paths depending on "
-    "the information available to the user."
-)
-
-
-# ------------------------------------------------------------
-# WHAT THE SYSTEM OFFERS
-# ------------------------------------------------------------
-
-st.header("What does the system provide?")
+st.markdown('<p class="section-eyebrow">Assessment pathways</p>', unsafe_allow_html=True)
+st.header("Start with the information available")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.subheader("Clinical & Hormonal")
-    st.write(
-        "Uses selected clinical symptoms and hormone measurements "
-        "with a trained XGBoost model."
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">🩺</div>
+            <h3>Clinical &amp; hormonal</h3>
+            <p>Explore a structured assessment using selected symptoms,
+            cycle details, and hormone measurements.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
     )
 
 with col2:
-    st.subheader("Ultrasound Measurements")
-    st.write(
-        "Uses clinical, hormonal, and selected ultrasound "
-        "measurements when these values are available."
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>Ultrasound measurements</h3>
+            <p>Add follicle and endometrium measurements to the clinical
+            and hormonal information.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
     )
 
 with col3:
-    st.subheader("Ultrasound Image")
-    st.write(
-        "Uses an EfficientNetB0 image model to analyze an "
-        "uploaded ultrasound image."
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>Ultrasound image</h3>
+            <p>Receive a separate image-based assessment from an
+            EfficientNetB0 model.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
     )
 
+st.markdown('<p class="section-eyebrow">How it works</p>', unsafe_allow_html=True)
+st.header("A guided, flexible workflow")
 
-st.divider()
+step1, step2, step3 = st.columns(3)
 
+with step1:
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Share available details</h3>
+            <p>Enter clinical and hormonal information, with ultrasound
+            details or an image if available.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
+    )
 
-# ------------------------------------------------------------
-# HOW IT WORKS
-# ------------------------------------------------------------
+with step2:
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Choose an assessment path</h3>
+            <p>The prediction page selects the structured or image model
+            based on the information provided.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
+    )
 
-st.header("How does it work?")
+with step3:
+    st.markdown(
+        """
+        <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Review the result</h3>
+            <p>See the model probability and its decision threshold,
+            along with a clear educational-use reminder.</p>
+        </article>
+        """,
+        unsafe_allow_html=True,
+    )
 
-st.write(
-    "The user provides the information available to them. "
-    "The application then selects the appropriate machine "
-    "learning pathway."
+st.markdown('<p class="section-eyebrow">About this project</p>', unsafe_allow_html=True)
+st.header("AI-assisted, not a diagnosis")
+st.markdown(
+    """
+    <div class="soft-note">
+        This project explores machine-learning patterns associated with PCOS.
+        Predictions are for research and educational purposes only and do not
+        replace evaluation or advice from a qualified healthcare professional.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.markdown("""
-**Without ultrasound**
-
-Clinical + Hormonal Information  
-↓  
-XGBoost  
-↓  
-PCOS Risk Assessment
-
-**With ultrasound measurements**
-
-Clinical + Hormonal Information  
-+ Ultrasound Measurements  
-↓  
-XGBoost  
-↓  
-PCOS Risk Assessment
-
-**With an ultrasound image**
-
-Ultrasound Image  
-↓  
-EfficientNetB0  
-↓  
-Image-based Assessment
-""")
-
-
-st.divider()
-
-
-# ------------------------------------------------------------
-# MODELS
-# ------------------------------------------------------------
-
-st.header("Machine Learning Models")
-
-st.write(
-    "The structured-data component uses XGBoost models trained "
-    "on the project's selected clinical, hormonal, and ultrasound "
-    "features. Ultrasound images are analyzed using an "
-    "EfficientNetB0-based image classification model."
-)
-
-
-# ------------------------------------------------------------
-# EDUCATIONAL DISCLAIMER
-# ------------------------------------------------------------
-
-st.divider()
-
-st.header("Important Disclaimer")
-
-st.warning(
-    "This application is developed for educational and research "
-    "purposes. Its predictions are generated by machine learning "
-    "models and should not be interpreted as a medical diagnosis. "
-    "The system does not replace evaluation, diagnosis, or treatment "
-    "by a qualified healthcare professional."
-)
-
-
-# ------------------------------------------------------------
-# NAVIGATION
-# ------------------------------------------------------------
-
-st.divider()
-
-st.info(
-    "Use the navigation menu on the left to open "
-    "the PCOS Prediction page."
-)
+st.caption("Use the navigation menu to open the PCOS prediction assessment or chatbot.")
