@@ -14,7 +14,7 @@ apply_theme()
 st.markdown(
     """
     <section class="pcos-hero">
-        <p class="hero-kicker">PCOS Prediction Syste</p>
+        <p class="hero-kicker">PCOS Prediction System</p>
         <h1>A clearer way to explore PCOS risk.</h1>
         <p class="hero-copy">
             An educational decision-support experience using clinical,
